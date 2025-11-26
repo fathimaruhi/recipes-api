@@ -4,9 +4,13 @@ const mongoose = require("mongoose");
 
 const app = express();
 app.use(express.json());
+
+// Test route
 app.get("/", (req, res) => {
   res.send("Recipe API is running");
 });
+
+// MongoDB Connection
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB Connected"))
@@ -25,7 +29,9 @@ const Recipe = mongoose.model("Recipe", recipeSchema);
 const recipeRoutes = require("./routes/recipes")(Recipe);
 app.use("/recipes", recipeRoutes);
 
-// Start server
-app.listen(process.env.PORT, () =>
-  console.log(`http://localhost:${process.env.PORT}`)
-);  
+// PORT FIX
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`http://localhost:${PORT}`);
+});
