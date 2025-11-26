@@ -1,0 +1,31 @@
+require("dotenv").config();
+const express = require("express");
+const mongoose = require("mongoose");
+
+const app = express();
+app.use(express.json());
+app.get("/", (req, res) => {
+  res.send("Recipe API is running");
+});
+mongoose
+  .connect(process.env.MONGO_URI)
+  .then(() => console.log("MongoDB Connected"))
+  .catch((err) => console.log(err));
+
+// Recipe Schema
+const recipeSchema = new mongoose.Schema({
+  title: String,
+  ingredients: [String],
+  steps: [String],
+});
+
+const Recipe = mongoose.model("Recipe", recipeSchema);
+
+// Routes
+const recipeRoutes = require("./routes/recipes")(Recipe);
+app.use("/recipes", recipeRoutes);
+
+// Start server
+app.listen(process.env.PORT, () =>
+  console.log(`http://localhost:${process.env.PORT}`)
+);  
